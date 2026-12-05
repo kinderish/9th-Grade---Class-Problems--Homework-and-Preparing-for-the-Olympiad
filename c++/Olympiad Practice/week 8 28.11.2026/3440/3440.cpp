@@ -4,41 +4,38 @@ using namespace std;
 ifstream fin("buldo.in");
 ofstream fout("buldo.out");
 
-int v[100001];
- 
-// cautare binara
+int v[100005];
 
 int main(){
-    int C, cont, i, n, maxx = 0;
-    fin >> n;
-    for (int i = 1; i<=n; i++){
+    long long n, st, ans = 0, dr, maxx = 0, lama;
+    fin >> n; 
+    for (long long i = 1; i<=n; i++){
         fin >> v[i];
-        if (v[i]>maxx){
+        if (v[i]> maxx){
             maxx = v[i];
         }
     }
-    int Hmax = 0;
-    bool sePoateNivela = true;
-    for (int H = 1; H<=maxx; H++){
-        cont = 0;
-        i = 1;
-        sePoateNivela =  true;
-        C = 0;
-        while ((C >= v[i] || sePoateNivela == true) && i<=n){
-            if (v[i]>=H){
-                C = C+(v[i]-H);
+    st  = 1;
+    dr = maxx;
+    while (st <= dr){
+        long long mij = st+(dr-st)/2;
+        lama = 0;
+        for (long long i = 1; i<=n; i++){
+            if (mij > v[i]){
+                lama -=(mij-v[i]);
             }else{
-                C = C - (H-v[i]);
+                lama +=(v[i]-mij);
             }
-            i++;
-            sePoateNivela = false;
+            if (lama <0){
+                break;
+            }
         }
-        if (i == n){
-            Hmax = H-1;
+        if (lama >=0){
+            ans = mij;
+            st = mij+1;
         }
+        else 
+            dr = mij-1;
     }
-    
-    fout << Hmax;
-    fin.close();
-    fout.close();
+    fout << ans;
 }

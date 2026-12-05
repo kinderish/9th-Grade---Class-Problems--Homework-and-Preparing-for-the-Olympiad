@@ -31,7 +31,7 @@ int main(){
     if (ok == 0){
         fout << "0 0";
     } else {
-        fout << vec[p]<< " "<< vec[u]; 
+        fout << p<< " "<< u; 
     }
 
 }
