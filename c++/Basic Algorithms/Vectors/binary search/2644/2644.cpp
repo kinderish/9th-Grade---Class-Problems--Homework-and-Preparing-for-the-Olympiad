@@ -47,7 +47,6 @@ int main(){
         fin >> x;
         if (exista(x, n))
             cont++;
-        fout << x<< " " << n << "exista = " << exista(x,n)<< endl;
     }
     fout << cont;
 }
