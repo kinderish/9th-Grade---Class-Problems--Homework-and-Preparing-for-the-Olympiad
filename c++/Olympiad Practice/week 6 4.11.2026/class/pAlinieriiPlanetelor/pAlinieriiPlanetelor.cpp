@@ -14,19 +14,15 @@ int main(){
         a = b;
         b = r1;
     }
-    r2 = copieb % c;
+    r2 = a % c;
     while (r2){
         r2 = copieb%c;
         copieb = c;
         c = r2;
     }
-    r3 = copiea % copiec;
+    /*r3 = r1%r2;
     while (r3){
-        r3 = copiea%copiec;
-        copiea = copiec;
-        copiec = r3;
-    }
-    cmmdc = cmmdc / (copiea*copieb*copiec);
-    cout << cmmdc; 
+        r3 = 
+    }*/ 
 
 }
